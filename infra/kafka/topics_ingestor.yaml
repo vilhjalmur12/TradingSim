@@ -1,0 +1,10 @@
+# infra/kafka/topics_ingestor.yaml
+kafka:
+bootstrap_servers: ${KAFKA_BOOTSTRAP_SERVERS:-redpanda:9092}
+topics:
+trades: market.trades.v1
+quotes: market.quotes.v1
+bars: market.bars.v1
+retention_ms: 86400000 # 1 day for hot stream (tune later)
+partitions: 3
+replication_factor: 1 # dev

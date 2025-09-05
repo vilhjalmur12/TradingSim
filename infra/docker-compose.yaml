@@ -148,3 +148,23 @@ services:
       - prometheus
     networks:
       - tradingnet
+
+  ingestor:
+    build: ../services/ingestor
+    env_file:
+    - ./config/ingestor.env.example # copy to ingestor.env for real secrets locally
+    environment:
+    - SYMBOLS_YAML=/app/config/symbols.yaml
+    volumes:
+    - ./config/symbols.yaml:/app/config/symbols.yaml:ro
+    depends_on:
+    - redpanda
+    - prometheus
+    networks:
+    - default
+    healthcheck:
+      test: ["CMD", "bash", "-lc", "</dev/tcp/127.0.0.1/8088 || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 10s

@@ -1,0 +1,29 @@
+# services/ingestor/pyproject.toml
+[tool.poetry]
+name = "trading-ingestor"
+version = "0.1.0"
+description = "Alpaca → Kafka market data ingestor"
+authors = ["Trading Simulator Team"]
+packages = [{ include = "ingestor", from = "src" }]
+
+
+[tool.poetry.dependencies]
+python = "^3.11"
+websockets = "^12.0"
+confluent-kafka = "^2.4.0"
+prometheus-client = "^0.20.0"
+pyyaml = "^6.0.2"
+pydantic = "^2.8.0"
+backoff = "^2.2.1"
+uvloop = {version = "^0.19.0", markers = "sys_platform == 'linux'"}
+
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.2.0"
+pytest-asyncio = "^0.23.8"
+black = "^24.8.0"
+ruff = "^0.6.9"
+
+
+[tool.ruff]
+line-length = 100

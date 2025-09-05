@@ -1,4 +1,4 @@
-.PHONY: up down logs topics seed fmt lint test e2e ci
+.PHONY: up down logs topics seed fmt lint test e2e ci ingestor.build ingestor.up ingestor.logs
 
 up:
 	docker compose -f infra/docker-compose.yaml up -d
@@ -39,3 +39,16 @@ backup:
 	bash scripts/project_backup.sh ./ ../TradingSimulatorBackup ./docs
 
 ci: fmt lint test
+
+ingestor.build:
+	$(info Building ingestor...)
+	docker compose -f infra/docker-compose.yaml build ingestor
+
+
+ingestor.up:
+	$(info Starting ingestor...)
+	docker compose up -d ingestor
+
+
+ingestor.logs:
+	docker compose logs -f ingestor
