@@ -1,0 +1,99 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+.eggs/
+dist/
+build/
+*.log
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Unit test / coverage
+.coverage
+htmlcov/
+.tox/
+.pytest_cache/
+.mypy_cache/
+.dmypy.json
+
+# --- Go ---
+bin/
+vendor/
+*.test
+*.out
+
+# --- Node / UI (if you add Streamlit/Next.js frontend) ---
+node_modules/
+npm-debug.log
+yarn-error.log
+.next/
+out/
+
+# --- Environment files ---
+.env
+*.env
+config/*.env
+config/*.env.*
+!config/.env.example
+!config/ingestor.env.example
+!config/simulator.env.example
+!config/risk-engine.env.example
+
+# --- Docker / Compose ---
+# container volumes and persistent data
+infra/redpanda_data/
+infra/redis_data/
+infra/timescaledb_data/
+infra/prometheus_data/
+infra/grafana_data/
+infra/*/*_data/
+
+# docker build artifacts
+*.pid
+*.seed
+*.bak
+
+# --- Grafana / Prometheus runtime files ---
+infra/grafana/provisioning/dashboards/*-cache.json
+infra/grafana/provisioning/dashboards/*.tmp
+
+# --- Database dumps ---
+*.sql
+*.sqlite
+*.db
+
+# --- Logs ---
+logs/
+*.log
+*.err
+*.out
+
+# --- IDEs / Editors ---
+# PyCharm / IntelliJ
+.idea/
+*.iml
+# VSCode
+.vscode/
+.history/
+# General
+*.swp
+*.swo
+*~
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+
+# --- CI/CD ---
+# GitHub Actions artifacts
+*.sarif
+coverage.xml
+junit.xml

@@ -1,0 +1,51 @@
+{
+  "uid": "infra-health",
+  "title": "Infra Health (TradingSimulator)",
+  "tags": ["infra","phase0"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "5s",
+  "panels": [
+    {
+      "type": "stat",
+      "title": "Redpanda (broker) up",
+      "gridPos": {"h": 5, "w": 6, "x": 0, "y": 0},
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"]}, "orientation": "horizontal", "textMode": "value"},
+      "targets": [{"expr": "up{job=\"redpanda\"}"}],
+      "datasource": {"type": "prometheus", "uid": "PROM"}
+    },
+    {
+      "type": "stat",
+      "title": "Redis exporter up",
+      "gridPos": {"h": 5, "w": 6, "x": 6, "y": 0},
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"]}},
+      "targets": [{"expr": "up{job=\"redis\"}"}],
+      "datasource": {"type": "prometheus", "uid": "PROM"}
+    },
+    {
+      "type": "stat",
+      "title": "Redis connected clients",
+      "gridPos": {"h": 5, "w": 6, "x": 12, "y": 0},
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"]}},
+      "targets": [{"expr": "redis_connected_clients"}],
+      "datasource": {"type": "prometheus", "uid": "PROM"}
+    },
+    {
+      "type": "timeseries",
+      "title": "Prometheus scrape duration (by job)",
+      "gridPos": {"h": 9, "w": 12, "x": 0, "y": 5},
+      "options": {"legend": {"displayMode": "table","placement": "bottom"}},
+      "targets": [{"expr": "avg by (job) (scrape_duration_seconds)"}],
+      "datasource": {"type": "prometheus", "uid": "PROM"}
+    },
+    {
+      "type": "timeseries",
+      "title": "Target up (by job)",
+      "gridPos": {"h": 9, "w": 12, "x": 12, "y": 5},
+      "options": {"legend": {"displayMode": "table","placement": "bottom"}},
+      "targets": [{"expr": "sum by (job) (up)"}],
+      "datasource": {"type": "prometheus", "uid": "PROM"}
+    }
+  ]
+}

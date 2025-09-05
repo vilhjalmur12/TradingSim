@@ -1,0 +1,74 @@
+{
+  "uid": "trading-pipeline",
+  "title": "Trading Pipeline (Placeholders)",
+  "tags": ["pipeline","phase0"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "5s",
+  "panels": [
+    {
+      "type": "stat",
+      "title": "Ingest lag p99 (ms)",
+      "gridPos": {"h": 5, "w": 6, "x": 0, "y": 0},
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"]}},
+      "targets": [
+        { "expr": "histogram_quantile(0.99, sum by (le) (rate(ingest_lag_ms_bucket[1m]))) or 0" }
+      ],
+      "datasource": {"type": "prometheus", "uid": "PROM"}
+    },
+    {
+      "type": "stat",
+      "title": "Simulator latency p99 (ms)",
+      "gridPos": {"h": 5, "w": 6, "x": 6, "y": 0},
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"]}},
+      "targets": [
+        { "expr": "histogram_quantile(0.99, sum by (le) (rate(simulator_latency_ms_bucket[1m]))) or 0" }
+      ],
+      "datasource": {"type": "prometheus", "uid": "PROM"}
+    },
+    {
+      "type": "stat",
+      "title": "Orders per minute",
+      "gridPos": {"h": 5, "w": 6, "x": 12, "y": 0},
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"]}},
+      "targets": [
+        { "expr": "sum(rate(orders_in_total[1m])) or 0" }
+      ],
+      "datasource": {"type": "prometheus", "uid": "PROM"}
+    },
+    {
+      "type": "timeseries",
+      "title": "PnL (TimescaleDB) — placeholder",
+      "gridPos": {"h": 9, "w": 12, "x": 0, "y": 5},
+      "options": {"legend": {"displayMode": "table","placement": "bottom"}},
+      "targets": [
+        {
+          "datasource": {"type": "postgres", "uid": "TSQL"},
+          "format": "time_series",
+          "rawQuery": true,
+          "refId": "A",
+          "rawSql": "SELECT ts as time, COALESCE(equity,0) as value FROM pnl_stream WHERE ts > now() - interval '10 minutes' ORDER BY ts;"
+        }
+      ],
+      "datasource": {"type": "postgres", "uid": "TSQL"}
+    },
+    {
+      "type": "stat",
+      "title": "PnL rows (TimescaleDB)",
+      "gridPos": {"h": 9, "w": 12, "x": 12, "y": 5},
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"]}},
+      "targets": [
+        {
+          "datasource": {"type": "postgres", "uid": "TSQL"},
+          "format": "table",
+          "rawQuery": true,
+          "refId": "B",
+          "rawSql": "SELECT COUNT(*)::int as count FROM pnl_stream WHERE ts > now() - interval '1 day';"
+        }
+      ],
+      "datasource": {"type": "postgres", "uid": "TSQL"}
+    }
+  ]
+}
+

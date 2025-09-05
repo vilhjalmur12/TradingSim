@@ -1,0 +1,10 @@
+[
+  {"name": "md.trades",      "partitions": 3, "replication": 1, "configs": {"cleanup.policy": "delete"}},
+  {"name": "md.quotes",      "partitions": 3, "replication": 1, "configs": {"cleanup.policy": "delete"}},
+  {"name": "md.bars-1s",     "partitions": 3, "replication": 1, "configs": {"cleanup.policy": "delete"}},
+  {"name": "orders.in",      "partitions": 3, "replication": 1, "configs": {"cleanup.policy": "delete"}},
+  {"name": "exec.reports",   "partitions": 3, "replication": 1, "configs": {"cleanup.policy": "delete"}},
+  {"name": "positions",      "partitions": 1, "replication": 1, "configs": {"cleanup.policy": "compact"}},
+  {"name": "pnl.stream",     "partitions": 1, "replication": 1, "configs": {"cleanup.policy": "delete"}},
+  {"name": "risk.events",    "partitions": 1, "replication": 1, "configs": {"cleanup.policy": "delete"}}
+]
