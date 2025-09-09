@@ -34,9 +34,10 @@ class AlpacaCfg(BaseModel):
 
 
 class Topics(BaseModel):
-    trades: str = "market.trades.v1"
-    quotes: str = "market.quotes.v1"
-    bars: str = "market.bars.v1"
+    # Allow env overrides while keeping sane defaults
+    trades: str = Field(default=os.getenv("TOPIC_TRADES", "md.trades"))
+    quotes: str = Field(default=os.getenv("TOPIC_QUOTES", "md.quotes"))
+    bars: str = Field(default=os.getenv("TOPIC_BARS", "md.bars-1s"))
 
 
 class Cfg(BaseModel):
@@ -46,19 +47,19 @@ class Cfg(BaseModel):
     topics: Topics = Topics()
     symbols: List[str] = []
 
-
-@classmethod
-def load(cls) -> "Cfg":
-    cfg = cls()
-    path = os.getenv("SYMBOLS_YAML", "/app/config/symbols.yaml")
-    csv = cfg.alpaca.symbols_csv
-    if csv:
-        cfg.symbols = [s.strip().upper() for s in csv.split(",") if s.strip()]
-    else:
-        try:
-            with open(path, "r") as f:
-                y = yaml.safe_load(f) or {}
-            cfg.symbols = [s.strip().upper() for s in y.get("symbols", [])]
-        except FileNotFoundError:
-            cfg.symbols = []
-    return cfg
+    @classmethod
+    def load(cls) -> "Cfg":
+        cfg = cls()
+        path = os.getenv("SYMBOLS_YAML", "/app/config/symbols.yaml")
+        csv = cfg.alpaca.symbols_csv
+        if csv:
+            cfg.symbols = [s.strip().upper() for s in csv.split(",") if s.strip()]
+        else:
+            try:
+                with open(path, "r") as f:
+                    y = yaml.safe_load(f) or {}
+                    raw = y.get("symbols") or y.get("equities") or []
+                    cfg.symbols = [str(s).strip().upper() for s in raw if str(s).strip()]
+            except FileNotFoundError:
+                cfg.symbols = []
+        return cfg

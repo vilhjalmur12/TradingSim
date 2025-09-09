@@ -1,4 +1,6 @@
-.PHONY: up down logs topics seed fmt lint test e2e ci ingestor.build ingestor.up ingestor.logs
+.PHONY: up down logs topics seed fmt lint test e2e ci ingestor.build ingestor.up ingestor.logs ingestor.check
+
+DC = docker compose -f infra/docker-compose.yaml
 
 up:
 	docker compose -f infra/docker-compose.yaml up -d
@@ -47,8 +49,12 @@ ingestor.build:
 
 ingestor.up:
 	$(info Starting ingestor...)
-	docker compose up -d ingestor
+	docker compose -f infra/docker-compose.yaml up -d ingestor
 
 
 ingestor.logs:
-	docker compose logs -f ingestor
+	docker compose -f infra/docker-compose.yaml logs ingestor
+
+# Run health, metrics, and data checks
+ingestor.check:
+	@scripts/ingestor_check.sh
