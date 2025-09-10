@@ -169,3 +169,46 @@ services:
       retries: 5
       start_period: 10s
 
+  # --- Simulator (paper execution) ---
+  simulator:
+    build: ../services/simulator         # or comment this out if you only run the prebuilt image
+    image: trading/simulator:dev         # keep the tag in sync with your Makefile
+    env_file:
+      - ../services/simulator/.env       # local overrides & secrets for the sim
+    environment:
+      # Broker (inside compose network)
+      - KAFKA_BOOTSTRAP_SERVERS=redpanda:9092
+      - KAFKA_CLIENT_ID=simulator
+      # Use a distinct group to avoid old offsets during dev
+      - KAFKA_GROUP_ID=simulator-g
+      # Topics
+      - TOPIC_ORDERS=orders.in
+      - TOPIC_TRADES=md.trades
+      - TOPIC_EXEC=exec.reports
+      - TOPIC_POS=positions
+      - TOPIC_PNL=pnl.stream
+      # Runtime
+      - LOG_LEVEL=INFO
+      - APP_VERSION=dev
+      # Determinism knobs (optional; can live in .env as well)
+      - SIMULATOR_SEED=1337
+      - SLIPPAGE_BPS=2.5
+      - PARTIAL_PROB=0.35
+      - FILL_SIZE_MULTIPLIER=1.2
+    depends_on:
+      redpanda:
+        condition: service_healthy
+      # ingestor is optional to start the container, but required for live fills
+      # ingestor:
+      #   condition: service_started
+    healthcheck:
+      test: [ "CMD", "curl", "-fsS", "http://127.0.0.1:8089/health" ]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+    ports:
+      - "8089:8089"                      # FastAPI /health
+    restart: unless-stopped
+    networks:
+      - tradingnet
