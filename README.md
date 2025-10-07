@@ -151,17 +151,6 @@ make down
 
 ---
 
-## 👤 Competencies
-
-This project leverages the author’s background:
-
-* Data science + ML engineering lead experience.
-* Strong sysops/devops/mlops background (SaaS platforms).
-* Current MSc in AI & Algorithms at DTU.
-* Member of the Danish Standards AI expert committee.
-
----
-
 ## 📚 References
 
 * [Technical Design Doc](technical_doc.md) — detailed architecture, schemas, and phased roadmap.
